@@ -1,35 +1,59 @@
+
 package collections;
 
 import java.util.Stack;
 
 /**
- * A simple number sorter based on the use of two stacks.
- *
- * Your task in Issue #2:
- * Implement sort(int[] numbers, boolean ascending) using two Stack<Integer> instances
- * (srcStack and destStack) and print the sorted numbers prefixed with "Sorted: ".
- *
- * @author mdixon (adapted for SSD 2026 by Sudan Pudasaini)
+ * Sorts integers using a two-stack sorting algorithm.
  */
 public class NumberSorter {
 
     /**
-     * Sorts the given array of integers into order, then outputs to the console.
+     * Sorts an array of integers in ascending or descending order.
      *
-     * @param numbers   the numbers to be sorted and output.
-     * @param ascending a flag that indicates whether to sort into ascending (true)
-     *                  or descending (false) order.
+     * @param numbers the array of integers to sort
+     * @param ascending true for ascending order, false for descending order
      */
     public void sort(int[] numbers, boolean ascending) {
-        // TODO (Issue #2):
-        // 1. Push all elements of 'numbers' onto srcStack.
-        // 2. While srcStack is not empty:
-        //    - Pop 'next' from srcStack.
-        //    - While destStack is not empty and its top element is out of order
-        //      (destStack.peek() > next for ascending, or destStack.peek() < next for descending),
-        //      pop from destStack and push back onto srcStack.
-        //    - Push 'next' onto destStack.
-        // 3. Print "Sorted: " followed by each number in destStack separated by spaces, then newline.
-        System.out.println("Sorted: ");
+
+        // Create two stacks
+        Stack<Integer> srcStack = new Stack<>();
+        Stack<Integer> destStack = new Stack<>();
+
+        // Push all integers from the array onto srcStack
+        for (int number : numbers) {
+            srcStack.push(number);
+        }
+
+        // Process all elements from srcStack
+        while (!srcStack.isEmpty()) {
+
+            // Remove the top element
+            int next = srcStack.pop();
+
+            // Move out-of-order elements back to srcStack
+            while (!destStack.isEmpty()
+                    && ((ascending && destStack.peek() > next)
+                    || (!ascending && destStack.peek() < next))) {
+
+                srcStack.push(destStack.pop());
+            }
+
+            // Push the current element onto destStack
+            destStack.push(next);
+        }
+
+        // Print sorted contents on a single line
+        System.out.print("Sorted: ");
+
+        for (int i = 0; i < destStack.size(); i++) {
+            System.out.print(destStack.get(i));
+
+            if (i < destStack.size() - 1) {
+                System.out.print(" ");
+            }
+        }
+
+        System.out.println();
     }
 }
